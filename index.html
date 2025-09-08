@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MDN Learning Area - Vite Dev Server</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        line-height: 1.6;
+      }
+
+      .section {
+        margin: 30px 0;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+      }
+
+      .file-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 15px;
+        margin-top: 15px;
+      }
+
+      .file-item {
+        background: #f5f5f5;
+        padding: 10px;
+        border-radius: 4px;
+        border-left: 4px solid #007acc;
+      }
+
+      .file-item a {
+        text-decoration: none;
+        color: #007acc;
+        font-weight: bold;
+      }
+
+      .file-item a:hover {
+        text-decoration: underline;
+      }
+
+      .description {
+        color: #666;
+        font-size: 0.9em;
+        margin-top: 5px;
+      }
+
+      .hot-reload-demo {
+        background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+        margin: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🚀 MDN Learning Area - Vite 开发服务器</h1>
+
+    <div class="hot-reload-demo">
+      <h2>✨ 热重载已启用！</h2>
+      <p>修改任何 HTML/CSS/JS 文件，页面会自动刷新</p>
+    </div>
+
+    <div class="section">
+      <h2>📍 CSS Positioning 示例</h2>
+      <p>点击下面的链接来调试各种 CSS 定位示例：</p>
+      <div class="file-list">
+        <div class="file-item">
+          <a href="/css/css-layout/positioning/1_static-positioning.html"
+            >Static Positioning</a
+          >
+          <div class="description">默认定位 - 正常文档流</div>
+        </div>
+        <div class="file-item">
+          <a href="/css/css-layout/positioning/2_relative-positioning.html"
+            >Relative Positioning</a
+          >
+          <div class="description">相对定位 - 相对于原位置偏移</div>
+        </div>
+        <div class="file-item">
+          <a href="/css/css-layout/positioning/3_absolute-positioning.html"
+            >Absolute Positioning</a
+          >
+          <div class="description">绝对定位 - 脱离文档流</div>
+        </div>
+        <div class="file-item">
+          <a href="/css/css-layout/positioning/4_positioning-context.html"
+            >Positioning Context</a
+          >
+          <div class="description">定位上下文示例</div>
+        </div>
+        <div class="file-item">
+          <a href="/css/css-layout/positioning/5_z-index.html">Z-Index</a>
+          <div class="description">层叠顺序控制</div>
+        </div>
+        <div class="file-item">
+          <a href="/css/css-layout/positioning/6_fixed-positioning.html"
+            >Fixed Positioning</a
+          >
+          <div class="description">固定定位 - 相对于视口</div>
+        </div>
+        <div class="file-item">
+          <a href="/css/css-layout/positioning/7_sticky-positioning.html"
+            >Sticky Positioning</a
+          >
+          <div class="description">粘性定位 - 滚动时粘住</div>
+        </div>
+        <div class="file-item">
+          <a href="/css/css-layout/positioning/flex-shrink-demo.html"
+            >Flex Shrink Demo</a
+          >
+          <div class="description">Flexbox 收缩行为演示</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🎯 调试功能</h2>
+      <ul>
+        <li><strong>热重载</strong>：修改文件自动刷新</li>
+        <li><strong>开发者工具</strong>：F12 打开浏览器调试工具</li>
+        <li><strong>实时编辑</strong>：在编辑器中修改 CSS，立即看到效果</li>
+        <li><strong>错误提示</strong>：语法错误会在浏览器中显示</li>
+        <li><strong>Source Maps</strong>：支持原始代码调试</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>📝 如何使用</h2>
+      <ol>
+        <li>运行 <code>npm run dev</code> 启动开发服务器</li>
+        <li>点击上面的链接访问不同的 HTML 示例</li>
+        <li>在代码编辑器中修改 HTML/CSS/JS 文件</li>
+        <li>保存后浏览器会自动刷新显示更改</li>
+        <li>使用浏览器开发者工具进行进一步调试</li>
+      </ol>
+    </div>
+
+    <script>
+      // 简单的交互示例 - 也会被 Vite 热重载
+      console.log("🚀 Vite 开发服务器已启动！");
+
+      // 添加一些交互性
+      document.addEventListener("DOMContentLoaded", function () {
+        const hotReloadDemo = document.querySelector(".hot-reload-demo");
+
+        setInterval(() => {
+          const colors = [
+            "#ff6b6b",
+            "#4ecdc4",
+            "#45b7d1",
+            "#f39c12",
+            "#e74c3c",
+          ];
+          const randomColor1 =
+            colors[Math.floor(Math.random() * colors.length)];
+          const randomColor2 =
+            colors[Math.floor(Math.random() * colors.length)];
+
+          hotReloadDemo.style.background = `linear-gradient(45deg, ${randomColor1}, ${randomColor2})`;
+        }, 3000);
+      });
+    </script>
+  </body>
+</html>

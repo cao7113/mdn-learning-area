@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>flex-shrink Demo</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+
+      .container {
+        display: flex;
+        width: 300px;
+        border: 2px solid #333;
+        margin-bottom: 20px;
+        padding: 10px;
+      }
+
+      .item {
+        background-color: lightblue;
+        border: 1px solid blue;
+        padding: 10px;
+        margin: 5px;
+        text-align: center;
+      }
+
+      /* 默认情况：允许收缩 */
+      .default .item {
+        width: 150px;
+        /* flex-shrink: 1; (默认值) */
+      }
+
+      /* 禁止收缩 */
+      .no-shrink .item {
+        width: 150px;
+        flex-shrink: 0;
+      }
+
+      /* 混合情况 */
+      .mixed .item1 {
+        width: 150px;
+        flex-shrink: 0; /* 不收缩 */
+        background-color: lightcoral;
+      }
+
+      .mixed .item2 {
+        width: 150px;
+        flex-shrink: 1; /* 允许收缩 */
+        background-color: lightgreen;
+      }
+
+      h3 {
+        color: #333;
+        margin-top: 30px;
+      }
+
+      .explanation {
+        background-color: #f5f5f5;
+        padding: 10px;
+        border-left: 4px solid #007acc;
+        margin: 10px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>flex-shrink 属性演示</h1>
+
+    <h3>1. 默认情况 (flex-shrink: 1)</h3>
+    <div class="explanation">
+      容器宽度: 300px，每个项目宽度: 150px，总共需要: 300px<br />
+      项目会收缩以适应容器
+    </div>
+    <div class="container default">
+      <div class="item">Item 1<br />150px</div>
+      <div class="item">Item 2<br />150px</div>
+    </div>
+
+    <h3>2. 禁止收缩 (flex-shrink: 0)</h3>
+    <div class="explanation">
+      容器宽度: 300px，每个项目宽度: 150px，总共需要: 300px<br />
+      项目保持原始尺寸，可能溢出容器
+    </div>
+    <div class="container no-shrink">
+      <div class="item">Item 1<br />150px</div>
+      <div class="item">Item 2<br />150px</div>
+    </div>
+
+    <h3>3. 混合情况</h3>
+    <div class="explanation">
+      红色项目: flex-shrink: 0 (不收缩)<br />
+      绿色项目: flex-shrink: 1 (允许收缩)
+    </div>
+    <div class="container mixed">
+      <div class="item item1">不收缩<br />150px</div>
+      <div class="item item2">可收缩<br />150px</div>
+    </div>
+
+    <h3>使用场景</h3>
+    <div class="explanation">
+      <strong>常用于：</strong><br />
+      • 固定宽度的侧边栏<br />
+      • 不希望被压缩的按钮或图标<br />
+      • 保持最小尺寸的重要内容<br />
+      • 防止文本或图片被过度压缩
+    </div>
+  </body>
+</html>
